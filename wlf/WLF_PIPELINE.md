@@ -6,11 +6,12 @@ The record of what the WLF pipeline does, what has been run, what the numbers ar
 
 **2026-12-05.** Data selected and stage map confirmed by Ignacio. The registry declares every input and every planned output. No stage notebook exists yet; nothing has been run on Colab.
 
+**2026-12-06.** Environment check passed on Colab (`00/00`, run report `results/wlf/runs/00-00__20261206T065312Z.json`, commit 1da3bc4, clean): the clone, the Drive mount and the project folder work; 55 inputs declared, 0 present on Drive yet.
+
 **Owed, in order:**
-1. The environment check, `00/00`: written, not yet run on Colab (Runs owed).
-2. **Answers to open questions 6 and 13** in [docs/DATA_GOVERNANCE.md](../docs/DATA_GOVERNANCE.md): which forms of the data may be stored on Drive, and a question about the legacy encryption. **No file is copied before then.**
-3. The copy of the selected files into the new Drive folder, by Ignacio (Copy list).
-4. The input census, `01/01`.
+1. **Answers to open questions 6 and 13** in [docs/DATA_GOVERNANCE.md](../docs/DATA_GOVERNANCE.md): which forms of the data may be stored on Drive, and a question about the legacy encryption. **No file is copied before then.**
+2. The copy of the selected files into the new Drive folder, by Ignacio (Copy list).
+3. The input census, `01/01`.
 
 ## Where the pipeline starts
 
@@ -139,7 +140,6 @@ Recorded from the legacy material; the models themselves are not selected and ar
 
 | Run | Notebook | Why |
 |:---|:---|:---|
-| Environment check | `notebooks/00_setup/00_environment_check.ipynb` | Proves the Colab loop for this pipeline: clone, Drive mount, project folder, run report. Needs no data. |
 | Input census | `notebooks/01_inputs/01_input_census.ipynb` (to be written) | First stage; needs the copied inputs, which wait for open questions 6 and 13. |
 
 ## Copy list

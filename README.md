@@ -64,22 +64,22 @@ To check the repo is sound at any point: `bash bin/housekeeping-checks.sh`.
 
 ## Status
 
-As of 2026-12-05.
+As of 2026-12-06.
 
 | Pipeline | Data selected | Stages defined | Last run | Next step |
 |:---|:---|:---|:---|:---|
-| BLM | Yes, 2026-12-05 ([blm/BLM_LEGACY.md](blm/BLM_LEGACY.md)) | None (only the `00/00` environment check) | None; the environment check is owed | Fill the pipeline document from the selection ([blm/BLM_PIPELINE.md](blm/BLM_PIPELINE.md)) |
-| WLF | Yes, 2026-12-05 ([wlf/WLF_LEGACY.md](wlf/WLF_LEGACY.md)) | None (only the `00/00` environment check) | None; the environment check is owed | Fill the pipeline document; nothing to Drive before the data questions are answered ([wlf/WLF_PIPELINE.md](wlf/WLF_PIPELINE.md)) |
+| BLM | Yes, 2026-12-05 ([blm/BLM_LEGACY.md](blm/BLM_LEGACY.md)) | 01 to 05 ([blm/BLM_PIPELINE.md](blm/BLM_PIPELINE.md)); only `00/00` written | `00/00` environment check, passed 2026-12-06 | Copy the selected files to Drive, then the input census `01/01` |
+| WLF | Yes, 2026-12-05 ([wlf/WLF_LEGACY.md](wlf/WLF_LEGACY.md)) | 01 to 08 ([wlf/WLF_PIPELINE.md](wlf/WLF_PIPELINE.md)); only `00/00` written | `00/00` environment check, passed 2026-12-06 | Answer governance questions 6 and 13; nothing to Drive before then |
 
 ## Next steps
 
-1. **Run the Colab smoke test** (owed): first-time setup and the two environment-check notebooks, as in [docs/COLAB_ROUNDTRIP.md](docs/COLAB_ROUNDTRIP.md). It needs no data and proves the whole loop.
+1. **Colab smoke test:** done 2026-12-06; both environment checks passed. A new collaborator runs the same two notebooks first ([docs/COLAB_ROUNDTRIP.md](docs/COLAB_ROUNDTRIP.md)).
 2. **For each pipeline**, in order:
    1. Choose which already-processed files the project uses (only those; no raw or full data).
    2. Write the legacy inventory, `<pipeline>/<PIPELINE>_LEGACY.md`, from the local legacy mirror in `_local/legacy/` (gitignored; how to get it is in [docs/DATA_GOVERNANCE.md](docs/DATA_GOVERNANCE.md)). Choosing the files in step 1 is its first step.
    3. Fill the pipeline document: where it starts, stages, the registry inputs in `src/<pipeline>/paths.py`, and the rows of the dataset table in [docs/DATA_GOVERNANCE.md](docs/DATA_GOVERNANCE.md).
    4. Copy the selected files into the new Drive folder, then create and run the **input census**: notebook `01/01` of the pipeline (`01_inputs/01_input_census.ipynb`), which loads each selected input from the registry and records its row and column counts in a run report. It is the pipeline's first real stage.
-3. **For WLF, before any file is copied to Drive:** answer the open questions in [docs/DATA_GOVERNANCE.md](docs/DATA_GOVERNANCE.md), in particular which forms of the MAC data may be stored on Drive. The draft data agreement keeps identifiable data on an offline machine.
+3. **For WLF, before any file is copied to Drive:** answer the open questions in [docs/DATA_GOVERNANCE.md](docs/DATA_GOVERNANCE.md), in particular which forms of the MAC data may be stored on Drive.
 
 ## How code, Drive and Colab fit together
 

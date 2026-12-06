@@ -6,10 +6,11 @@ The record of what the BLM pipeline does, what has been run, what the numbers ar
 
 **2026-12-05.** Data selected and stage map confirmed by Ignacio. The registry declares every input and every planned output. No stage notebook exists yet; nothing has been run on Colab.
 
+**2026-12-06.** Environment check passed on Colab (`00/00`, run report `results/blm/runs/00-00__20261206T065247Z.json`, commit 1da3bc4, clean): the clone, the Drive mount and the project folder work; 14 inputs declared, 0 present on Drive yet.
+
 **Owed, in order:**
-1. The environment check, `00/00`: written, not yet run on Colab (Runs owed).
-2. The copy of the selected files into the new Drive folder, by Ignacio (Copy list). Whether these files may be stored there is open question 11 in [docs/DATA_GOVERNANCE.md](../docs/DATA_GOVERNANCE.md).
-3. The input census, `01/01`.
+1. The copy of the selected files into the new Drive folder, by Ignacio (Copy list). Whether these files may be stored there is open question 11 in [docs/DATA_GOVERNANCE.md](../docs/DATA_GOVERNANCE.md).
+2. The input census, `01/01`.
 
 ## Where the pipeline starts
 
@@ -98,7 +99,6 @@ Inputs no planned stage reads: `content_data_full`, `content_data_full_v2`, `use
 
 | Run | Notebook | Why |
 |:---|:---|:---|
-| Environment check | `notebooks/00_setup/00_environment_check.ipynb` | Proves the Colab loop for this pipeline: clone, Drive mount, project folder, run report. Needs no data. |
 | Input census | `notebooks/01_inputs/01_input_census.ipynb` (to be written) | First stage; needs the copied inputs. |
 
 ## Copy list

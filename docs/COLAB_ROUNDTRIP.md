@@ -17,7 +17,7 @@ Once per person. About ten minutes.
 
 1. **Edit in the repo**, never in Colab. Create notebooks with `tools/create_notebook.py`; check them with `tools/check_notebooks.py`.
 2. **Commit and push.** Colab clones from GitHub, so it can only run what has been pushed.
-3. **Open the notebook in Colab from GitHub:** File → Open notebook → GitHub, enter `IgnacioOQ/Twitter_Protests`, pick the notebook.
+3. **Open the notebook in Colab from GitHub.** It need not be on Drive. Open `https://colab.research.google.com/github/IgnacioOQ/Twitter_Protests/blob/main/<path to the notebook>` in the browser, or in Colab use File → Open notebook → GitHub, enter `IgnacioOQ/Twitter_Protests` and pick the notebook. Do not upload the notebook to Drive to run it: the copy drifts from the repo and Colab stamps it with a Drive file id.
 4. **Run in smoke mode first** (`SMOKE_TEST = True`, the default): Runtime → Run all. Allow the Drive mount when asked. Then set `SMOKE_TEST = False` and run in full. The environment-check notebooks read no data, so one run of them is enough.
 5. **The run report lands on Drive**, in the pipeline's `runs/` folder: `Twitter Protests/BLM/runs/` or `Twitter Protests/WLF/runs/`. Its name is `<NN-NN>__<UTC time>.json`, where `NN-NN` is the notebook id.
 6. **Save the executed notebook on Drive too**, in the same `runs/` folder (File → Download, then upload it there, or File → Save a copy in Drive and move it). It stays on Drive; it never comes into git.
