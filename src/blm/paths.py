@@ -128,10 +128,10 @@ ARTIFACTS = (
     # 02_network
     Artifact(
         key="retweet_network",
-        path="data/02_network/retweet_network.graphml",
+        path="data/02_network/retweet_network_edges.parquet",
         kind="derived",
         written_by="02/01",
-        description="Weighted retweet network from network_data, nodes annotated with the legacy communities.",
+        description="Weighted author-to-retweeter edge list of the network's giant strong component, as the legacy built it.",
     ),
     Artifact(
         key="community_membership",

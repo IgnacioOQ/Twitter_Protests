@@ -61,10 +61,10 @@ Each stage reads only selected inputs or an earlier stage's outputs. Methods the
 ### 02 Network
 
 - **Purpose.** The retweet network and its communities, as in the legacy analysis.
-- **Method.** A weighted retweet network, one edge per retweeting user and original author, weighted by count, from `network_data`. Communities are **taken from the legacy clustering tables, not recomputed** (decision of 2026-12-05). The legacy parameters, recorded for the reader: Leiden with modularity on the weighted graph; major clusters are those with at least 10% of nodes (a legacy code comment says 5%; the code uses 10%); subclusters, from a second Leiden run inside each major cluster, are those with at least 1% of nodes; PageRank is undirected and weighted. No seed was set.
+- **Method.** A weighted retweet network built as the legacy notebook built it: nodes are users who wrote an original tweet; an edge runs from author to retweeter, weighted by count, kept only when the retweeter is also an author, self-retweets dropped; no date window (the legacy defines one and never applies it); then the giant **strong** component (igraph's default for `giant()` on a directed graph). Its node set is checked against the 688,773 ids of `clustering_all`. Communities are **taken from the legacy clustering tables, not recomputed** (decision of 2026-12-05). The legacy parameters, recorded for the reader: Leiden with modularity on the weighted graph; major clusters are those with at least 10% of nodes (a legacy code comment says 5%; the code uses 10%); subclusters, from a second Leiden run inside each major cluster, are those with at least 1% of nodes; PageRank is undirected and weighted. No seed was set.
 - **Notebook.** `02_network/01_retweet_network.ipynb` (`02/01`).
 - **Reads.** `network_data`, `clustering_valid_subclusters`, `clustering_valid_clusters`, `clustering_all`. **Writes.** `retweet_network`, `community_membership`.
-- **Shared.** `src.common.networks.retweet_network(edges)` (**shared**). Joining the legacy tables is BLM-specific.
+- **Shared.** `src.common.networks.retweet_network` and `giant_component` (**shared**; SciPy, no igraph). Joining the legacy tables is BLM-specific.
 
 ### 03 Corpora
 
@@ -102,12 +102,13 @@ Inputs no planned stage reads: `content_data_full`, `content_data_full_v2`, `use
 | 2026-12-05 | Stage map: 01 inputs, 02 network, 03 corpora, 04 topics, 05 time series. | Network and time series only | Ignacio |
 | 2026-12-05 | Communities are taken from the legacy clustering tables, not recomputed. | Rerunning Leiden with a fixed seed | Ignacio |
 | 2026-12-05 | No stage for dictionary analysis (LIWC, moral foundations), geolocation, or the emoji and hashtag classifiers. | A stage for each | Ignacio |
+| 2026-12-06 | The retweet network is written as a Parquet edge list (`retweet_network_edges.parquet`: author, retweeter, weight). | GraphML, several GB of XML at this size | Ignacio |
 
 ## Runs owed
 
 | Run | Notebook | Why |
 |:---|:---|:---|
-| Retweet network | `notebooks/02_network/01_retweet_network.ipynb` (to be written) | Stage 02; reads the census-checked inputs. |
+| Retweet network | `notebooks/02_network/01_retweet_network.ipynb` | Stage 02. Smoke run (first 200,000 retweets; writes nothing), then the full run on a high-RAM runtime. |
 
 ## Copy list
 
@@ -161,7 +162,7 @@ BLM/
 │       └── USA_2020_2021_Feb12.csv                  [legacy copy]
 ├── data/
 │   ├── 02_network/
-│   │   ├── retweet_network.graphml                  [02/01]
+│   │   ├── retweet_network_edges.parquet            [02/01]
 │   │   └── community_membership.csv                 [02/01]
 │   ├── 03_corpora/
 │   │   └── community_day_corpus.parquet             [03/01]

@@ -1,6 +1,7 @@
 # Core dependencies: tabular work, networks, plotting, notebook tooling.
 numpy
 pandas
+pyarrow
 scipy
 scikit-learn
 networkx
