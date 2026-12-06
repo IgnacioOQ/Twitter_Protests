@@ -12,6 +12,8 @@ Exits 1 if any notebook:
   - breaks the Colab cell shape (nbformat_minor 0, a metadata dict with a
     unique id on every cell, no top-level id);
   - contains a literal Drive mount path or "My Drive";
+  - carries Colab provenance (it holds the Drive file id of the copy it was
+    saved from) or any Drive file id in its metadata;
   - imports the other pipeline's package.
 Passes when there are no notebooks to check.
 """
@@ -126,6 +128,15 @@ def check_notebook(path: Path, repo_root: Path = REPO_ROOT) -> list[str]:
         for literal in DRIVE_LITERALS:
             if literal in text:
                 problems.append(f"cell {index} contains the literal {literal!r}; take paths from the registry")
+
+    # Drive file ids in metadata. Colab records the Drive copy a notebook was
+    # saved from in metadata.colab.provenance; the output filter keeps it.
+    if (nb.get("metadata", {}).get("colab") or {}).get("provenance"):
+        problems.append("notebook metadata carries Colab provenance (a Drive file id); "
+                        "run tools/normalize_notebook.py")
+    meta_text = json.dumps([nb.get("metadata", {})] + [c.get("metadata", {}) for c in cells])
+    if re.search(r'"(file_?id|fileId|drive_?id)"', meta_text, re.IGNORECASE):
+        problems.append("metadata holds a Drive file id key; run tools/normalize_notebook.py")
 
     # The other pipeline.
     if pipeline:

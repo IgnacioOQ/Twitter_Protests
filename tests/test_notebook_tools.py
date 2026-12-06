@@ -79,6 +79,16 @@ class NotebookToolsTest(unittest.TestCase):
         cell["source"] = nbt.make_source("df = open('/content/drive/" + "My Drive/x.csv')")
         self.assertFails(nb, "literal")
 
+    def test_colab_provenance_fails(self):
+        nb = fixtures.clean()
+        nb["metadata"]["colab"]["provenance"] = [{"file_id": "1" + "x" * 32, "timestamp": 1}]
+        self.assertFails(nb, "provenance")
+
+    def test_drive_file_id_in_cell_metadata_fails(self):
+        nb = fixtures.clean()
+        nb["cells"][3]["metadata"]["fileId"] = "1" + "x" * 32
+        self.assertFails(nb, "Drive file id")
+
     def test_missing_metadata_fails(self):
         nb = fixtures.clean()
         del nb["cells"][3]["metadata"]
