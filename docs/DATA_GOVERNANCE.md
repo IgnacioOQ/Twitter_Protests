@@ -123,6 +123,6 @@ The new project folder is shared with **named people only**, never by "anyone wi
 
 The terms of access to both datasets, and the authors' open questions about them, are kept in a private document: `DATA_AGREEMENT.md` in the project's Drive folder, `Twitter Protests/governance/`, shared with named people only. It is not in git because it summarises agreements with third parties. This repository cites its questions by number. Until an author records an answer there:
 
-- **No WLF file is copied to Drive** (questions 6 and 13).
+- **WLF files may be stored in the project folder** (question 6, answered 2026-12-06). Question 13 is still open.
 - **Whether the selected BLM files may be stored on Drive** is question 11.
 - **Only aggregates leave Drive** in either pipeline (above).

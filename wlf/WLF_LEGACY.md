@@ -8,7 +8,7 @@ What the legacy Women, Life, Freedom material is, which of it the project uses, 
 
 **Decided by Ignacio on 2026-12-05:** the project uses `Data Sets/Pre Data Sets/`, `Data Sets/Post Data Sets/` (without `post_anonymization_dictionary.json`), `Data Sets/Predictions/` and `Data Sets/Annotated Data/`. These hold the before and after windows of the study presented in February 2024, its classifier predictions and its hand labels.
 
-**Approval of non-anonymized files.** As the code shows (next section), none of the selected files can be treated as anonymized. **Ignacio approved keeping the selection on 2026-12-05.** The approval covers this inventory only. Copying any of these files to the new Drive folder waits for open question 6 in [docs/DATA_GOVERNANCE.md](../docs/DATA_GOVERNANCE.md).
+**Approval of non-anonymized files.** As the code shows (next section), none of the selected files can be treated as anonymized. **Ignacio approved keeping the selection on 2026-12-05.** The approval covers this inventory only. Copying them to the new Drive folder waited for governance question 6, answered on 2026-12-06 ([wlf/WLF_PIPELINE.md](WLF_PIPELINE.md), Decisions).
 
 **The selection is not the "main sequence".** The document `Code Explanation` names `1. Extracting Hashtags MAC`, `2. MAC Specific Data Sets` and `3. MAC Descriptive Statistics` as the main sequence. Those work on `Data Sets/Preprocessing_Full_MAC_Sample/` and write to `Data Sets/MAC Data Sets/`, neither of which is selected.
 

@@ -8,10 +8,11 @@ The record of what the WLF pipeline does, what has been run, what the numbers ar
 
 **2026-12-06.** Environment check passed on Colab (`00/00`, run report `results/wlf/runs/00-00__20261206T065312Z.json`, commit 1da3bc4, clean): the clone, the Drive mount and the project folder work; 55 inputs declared, 0 present on Drive yet.
 
+**2026-12-06.** Governance question 6 answered by Ignacio: the selected files may be stored in the project folder (shared with named people only) and processed on Colab; the answer is in the private governance document ([docs/DATA_GOVERNANCE.md](../docs/DATA_GOVERNANCE.md), Terms and open questions). Question 13 stays open; it does not affect what may be copied. The copy notebook `00/01` is written.
+
 **Owed, in order:**
-1. **Answers to open questions 6 and 13** in [docs/DATA_GOVERNANCE.md](../docs/DATA_GOVERNANCE.md): which forms of the data may be stored on Drive, and a question about the legacy encryption. **No file is copied before then.**
-2. The copy of the selected files into the new Drive folder, by Ignacio (Copy list).
-3. Run the input census, `01/01`: written 2026-12-06 and tested on synthetic files of every input format; not run, since there is nothing on Drive yet.
+1. The copy of the selected files into `WLF/inputs/`: run `notebooks/00_setup/01_copy_inputs.ipynb` (Copy list, Runs owed).
+2. Run the input census, `01/01`: written 2026-12-06 and tested on synthetic files of every input format.
 
 ## Where the pipeline starts
 
@@ -133,6 +134,7 @@ Recorded from the legacy material; the models themselves are not selected and ar
 | 2026-12-05 | The project uses only some of the already-processed data, not the raw collections and not the full datasets. No stage may depend on raw or full data. Only the selected files are copied into the new Drive folder. | Working from the full processed MAC sample, as the legacy main sequence does | Ignacio |
 | 2026-12-05 | Selected processed files: `Pre Data Sets/`, `Post Data Sets/` (without the anonymization dictionary), `Predictions/` and `Annotated Data/` in `Data Sets/` of the legacy folder "Iran Twitter". | Narrowing to the aggregate dictionaries | Ignacio |
 | 2026-12-05 | **Approved in writing:** keep the selection although none of its files can be treated as anonymized. This covers the inventory, the registry and the copy list; copying still waits for open questions 6 and 13. | Pausing WLF until the data questions are answered | Ignacio |
+| 2026-12-06 | Governance question 6 answered: the selected files may be stored in the project folder and processed on Colab, so the copy goes ahead; question 13 stays open and does not block it. The full answer is in the private governance document. | Waiting for both questions | Ignacio |
 | 2026-12-05 | Stage map: 01 inputs, 02 descriptives, 03 attitude, 04 authors, 05 topics, 06 hidden Markov model, 07 political emotions, 08 Persian embeddings. | Descriptives and attitude only | Ignacio |
 | 2026-12-05 | Use the legacy predictions as they are; no classifier is retrained. | A stage retraining attitude and genericity on the annotations | Ignacio |
 
@@ -140,11 +142,12 @@ Recorded from the legacy material; the models themselves are not selected and ar
 
 | Run | Notebook | Why |
 |:---|:---|:---|
-| Input census | `notebooks/01_inputs/01_input_census.ipynb` | First stage; written, needs the copied inputs, which wait for open questions 6 and 13. Smoke run, then the full run on a high-RAM runtime. |
+| Copy the inputs | `notebooks/00_setup/01_copy_inputs.ipynb` | Copies the 55 selected files from the legacy folder into `inputs/`. Dry run first, then `SMOKE_TEST = False`. |
+| Input census | `notebooks/01_inputs/01_input_census.ipynb` | First stage, after the copy. Smoke run, then the full run on a high-RAM runtime. |
 
 ## Copy list
 
-**Hold: do not copy any of these files before open questions 6 and 13 in `docs/DATA_GOVERNANCE.md` are answered.** When they are, Ignacio copies them from the legacy folder into `My Drive/Colab Projects/Twitter Protests/WLF/`. The selected processed files and nothing else: never the anonymization dictionary, never a key. The registry keys are the same as in `src/wlf/paths.py` and in the table in `docs/DATA_GOVERNANCE.md`. The two images and the Gephi project in `Pre Data Sets/` are not data and are not copied.
+Copied from the legacy folder into `My Drive/Colab Projects/Twitter Protests/WLF/` once governance question 6 was answered (2026-12-06). The selected processed files and nothing else: never the anonymization dictionary, never a key. The registry keys are the same as in `src/wlf/paths.py` and in the table in `docs/DATA_GOVERNANCE.md`. The two images and the Gephi project in `Pre Data Sets/` are not data and are not copied.
 
 | Registry key | Legacy file (folder "Iran Twitter") | Destination under `WLF/` |
 |:---|:---|:---|
@@ -204,9 +207,9 @@ Recorded from the legacy material; the models themselves are not selected and ar
 | `annotated_political_attitude_labeled` | `Data Sets/Annotated Data/Political_Attitude_Labeled.xlsx` | `inputs/annotated/Political_Attitude_Labeled.xlsx` |
 | `annotated_stopwords` | `Data Sets/Annotated Data/stopwords.txt` | `inputs/annotated/stopwords.txt` |
 
-**Hand-over.** When the hold is lifted, Ignacio copies the files above into the destinations shown, keeping the file names, in the project folder created for BLM (shared with named people only). Then he records the date here.
+**Hand-over.** Notebook `00/01` (`notebooks/00_setup/01_copy_inputs.ipynb`, shared logic in `src/common/legacy_copy.py`) makes the copy on Colab, Drive to Drive. It finds the legacy folder by name within four levels of the top of the owner's Drive, creates the destination folders, and copies each file above, reading the legacy folder only. Run it first as it is (`SMOKE_TEST = True`: a dry run that checks every source), then with `SMOKE_TEST = False`. Its run report is the record of the copy; cite it here with the date.
 
-- Hold lifted: not yet.
+- Question 6 answered: 2026-12-06.
 - Files copied: not yet.
 
 ## Drive tree

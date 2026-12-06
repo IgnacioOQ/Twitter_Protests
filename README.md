@@ -72,12 +72,12 @@ As of 2026-12-06. The processing scaffold is the methodology below plus, for eac
 | Pipeline | Data selected | Built and verified | Next step |
 |:---|:---|:---|:---|
 | BLM | Yes, 2026-12-05 ([blm/BLM_LEGACY.md](blm/BLM_LEGACY.md)) | `00/00` environment check, `00/01` input copy (14 files, 32.3 GB), `01/01` input census, `02/01` retweet network matched to the legacy communities. **Scaffold complete.** Stages 03 to 05 are defined, not built ([blm/BLM_PIPELINE.md](blm/BLM_PIPELINE.md)). | Analysis, starting with stage 03 when needed |
-| WLF | Yes, 2026-12-05 ([wlf/WLF_LEGACY.md](wlf/WLF_LEGACY.md)) | `00/00` environment check. `01/01` input census written, not run. | Answer governance questions 6 and 13; then copy the inputs and run the census ([wlf/WLF_PIPELINE.md](wlf/WLF_PIPELINE.md)) |
+| WLF | Yes, 2026-12-05 ([wlf/WLF_LEGACY.md](wlf/WLF_LEGACY.md)) | `00/00` environment check. `00/01` input copy and `01/01` input census written, not run. | Run the copy `00/01`, then the census `01/01` ([wlf/WLF_PIPELINE.md](wlf/WLF_PIPELINE.md)) |
 
 ## Next steps
 
-1. **WLF data questions.** Answer governance questions 6 and 13 in the private governance document (see [docs/DATA_GOVERNANCE.md](docs/DATA_GOVERNANCE.md)). No WLF file goes to Drive before then.
-2. **WLF inputs.** Then copy the 55 selected files into `Twitter Protests/WLF/inputs/` (its copy notebook is written only after step 1), and run the WLF census `01/01`.
+1. **WLF inputs.** Governance question 6 was answered on 2026-12-06. Run the WLF copy `00/01` (55 files into `Twitter Protests/WLF/inputs/`), then the WLF census `01/01`.
+2. **WLF question 13** (whether the legacy encryption keys should be treated as exposed) is still open, in the private governance document ([docs/DATA_GOVERNANCE.md](docs/DATA_GOVERNANCE.md)).
 3. **Analysis.** Build the remaining stages of each pipeline as the analysis needs them, from their specifications in the pipeline documents.
 
 ## Workflow

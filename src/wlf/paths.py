@@ -6,8 +6,8 @@ wlf/WLF_PIPELINE.md with `python tools/render_drive_tree.py wlf --write wlf/WLF_
 
 Inputs are the processed files selected on 2026-12-05 (wlf/WLF_LEGACY.md),
 from the legacy folder "Iran Twitter". None of them can be treated as
-anonymized, and none may be copied to Drive before open question 6 in
-docs/DATA_GOVERNANCE.md is answered. The anonymization dictionary and the
+anonymized; governance question 6, answered on 2026-12-06, allows them in
+the project folder (wlf/WLF_PIPELINE.md, Decisions). The anonymization dictionary and the
 encryption keys are not declared and never will be. Outputs are those of the
 stages confirmed on 2026-12-05 (wlf/WLF_PIPELINE.md); no notebook writes them yet.
 """
