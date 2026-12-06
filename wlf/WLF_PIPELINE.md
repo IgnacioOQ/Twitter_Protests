@@ -11,7 +11,7 @@ The record of what the WLF pipeline does, what has been run, what the numbers ar
 **Owed, in order:**
 1. **Answers to open questions 6 and 13** in [docs/DATA_GOVERNANCE.md](../docs/DATA_GOVERNANCE.md): which forms of the data may be stored on Drive, and a question about the legacy encryption. **No file is copied before then.**
 2. The copy of the selected files into the new Drive folder, by Ignacio (Copy list).
-3. The input census, `01/01`.
+3. Run the input census, `01/01`: written 2026-12-06 and tested on synthetic files of every input format; not run, since there is nothing on Drive yet.
 
 ## Where the pipeline starts
 
@@ -140,7 +140,7 @@ Recorded from the legacy material; the models themselves are not selected and ar
 
 | Run | Notebook | Why |
 |:---|:---|:---|
-| Input census | `notebooks/01_inputs/01_input_census.ipynb` (to be written) | First stage; needs the copied inputs, which wait for open questions 6 and 13. |
+| Input census | `notebooks/01_inputs/01_input_census.ipynb` | First stage; written, needs the copied inputs, which wait for open questions 6 and 13. Smoke run, then the full run on a high-RAM runtime. |
 
 ## Copy list
 

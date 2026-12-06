@@ -8,3 +8,4 @@ networkx
 matplotlib
 nbformat
 nbstripout
+openpyxl

@@ -66,6 +66,36 @@ class ReadersTest(unittest.TestCase):
         counts = census.count_records(census.read_csv_rows(path), distinct={"tweets": ("TW_ID",)})
         self.assertEqual(counts, {"records": 2, "distinct_tweets": 1})
 
+    def test_json_lines_or_single_document(self):
+        lines = self.dir / "a.json"
+        lines.write_text('{"a": 1}\n{"a": 2}\n')
+        single = self.dir / "b.json"
+        single.write_text(json.dumps({"t1": {"a": 1}, "t2": {"a": 2}}, indent=1))
+        one_line = self.dir / "c.json"
+        one_line.write_text(json.dumps({"t1": 1}))
+        self.assertTrue(census.is_json_lines(lines))
+        self.assertFalse(census.is_json_lines(single))
+        self.assertFalse(census.is_json_lines(one_line))
+
+    def test_count_object(self):
+        tweets = {"1": {"TW_ID": "1", "TW_Author_ID": "a", "TW_Date": "Mon Sep 19 10:00:00 +0000 2022"},
+                  "2": {"TW_ID": "2", "TW_Author_ID": "a", "TW_Date": "Tue Sep 20 10:00:00 +0000 2022"}}
+        self.assertEqual(census.count_object(tweets, distinct={"authors": ("TW_Author_ID",)}, date_field="TW_Date"),
+                         {"records": 2, "distinct_authors": 1, "undated": 0, "first_date": 20220919,
+                          "last_date": 20220920, "record_kind": 1})
+        self.assertEqual(census.count_object({"a": [1, 2]}), {"records": 1, "record_kind": 2})
+        self.assertEqual(census.count_object([1, 2, 3]), {"records": 3, "record_kind": 3})
+        self.assertEqual(census.count_object({}), {"records": 0})
+        self.assertEqual(census.count_object(5), {"records": 1, "record_kind": 3})
+
+    def test_lines_and_gml(self):
+        text = self.dir / "stopwords.txt"
+        text.write_text("a\n\nb\nc\n")
+        self.assertEqual(census.count_lines(text), {"records": 3})
+        gml = self.dir / "g.gml"
+        gml.write_text("graph [\n  directed 1\n  node [\n    id 0\n  ]\n  node [\n    id 1\n  ]\n  edge [\n    source 0\n    target 1\n  ]\n]\n")
+        self.assertEqual(census.count_gml(gml), {"nodes": 2, "edges": 1})
+
     def test_mapping(self):
         self.assertEqual(census.count_mapping({"t1": [1, 2], "t2": [3]}, value_lengths=True),
                          {"records": 2, "total_values": 3})

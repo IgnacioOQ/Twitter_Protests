@@ -106,3 +106,63 @@ def count_mapping(obj: Mapping, *, value_lengths: bool = False) -> dict[str, int
     if value_lengths:
         counts["total_values"] = sum(len(value) for value in obj.values())
     return counts
+
+
+def is_json_lines(path: Path) -> bool:
+    """True when the file holds one JSON value per line, False when it is a single JSON document."""
+    with open(path, "rb") as handle:
+        lines = (line for line in handle if line.strip())
+        first, second = next(lines, None), next(lines, None)
+    if first is None or second is None:
+        return False
+    try:
+        json.loads(first)
+        json.loads(second)
+    except ValueError:
+        return False
+    return True
+
+
+def count_object(obj: Any, *, distinct: Mapping[str, tuple[str, ...]] | None = None,
+                 date_field: str | None = None) -> dict[str, int]:
+    """Counts over a loaded JSON document or pickle.
+
+    ``records`` is its length. When its values (a dict) or items (a list) are
+    records themselves, the distinct-value and date counts of
+    :func:`count_records` are added; otherwise ``record_kind`` says what they are
+    (1 records, 2 lists, 3 other).
+    """
+    if not hasattr(obj, "__len__"):
+        return {"records": 1, "record_kind": 3}
+    values = list(obj.values()) if isinstance(obj, Mapping) else obj if isinstance(obj, list) else None
+    counts = {"records": len(obj)}
+    if values is None or not values:
+        return counts
+    first = values[0]
+    if isinstance(first, Mapping):
+        inner = count_records(values, distinct=distinct, date_field=date_field)
+        inner.pop("records")
+        counts.update(inner)
+        counts["record_kind"] = 1
+    else:
+        counts["record_kind"] = 2 if isinstance(first, (list, tuple)) else 3
+    return counts
+
+
+def count_lines(path: Path) -> dict[str, int]:
+    """Non-empty lines of a text file."""
+    with open(path, "rb") as handle:
+        return {"records": sum(1 for line in handle if line.strip())}
+
+
+def count_gml(path: Path) -> dict[str, int]:
+    """Nodes and edges of a GML graph, counted without loading it."""
+    nodes = edges = 0
+    with open(path, "rb") as handle:
+        for line in handle:
+            token = line.strip()
+            if token in (b"node [", b"node"):
+                nodes += 1
+            elif token in (b"edge [", b"edge"):
+                edges += 1
+    return {"nodes": nodes, "edges": edges}
