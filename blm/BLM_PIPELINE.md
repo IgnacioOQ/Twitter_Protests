@@ -100,7 +100,7 @@ Inputs no planned stage reads: `content_data_full`, `content_data_full_v2`, `use
 
 | Run | Notebook | Why |
 |:---|:---|:---|
-| Input census | `notebooks/01_inputs/01_input_census.ipynb` (to be written) | First stage; needs the copied inputs. |
+| Input census | `notebooks/01_inputs/01_input_census.ipynb` | First stage. Smoke run (first 1,000 records, pickles skipped), then the full run. |
 
 ## Copy list
 
