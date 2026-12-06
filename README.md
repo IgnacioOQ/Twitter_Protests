@@ -68,7 +68,7 @@ As of 2026-12-06.
 
 | Pipeline | Data selected | Stages defined | Last run | Next step |
 |:---|:---|:---|:---|:---|
-| BLM | Yes, 2026-12-05 ([blm/BLM_LEGACY.md](blm/BLM_LEGACY.md)) | 01 to 05 ([blm/BLM_PIPELINE.md](blm/BLM_PIPELINE.md)); only `00/00` written | `01/01` input census, passed 2026-12-06 | Stage 02, the retweet network `02/01` |
+| BLM | Yes, 2026-12-05 ([blm/BLM_LEGACY.md](blm/BLM_LEGACY.md)) | 01 to 05 ([blm/BLM_PIPELINE.md](blm/BLM_PIPELINE.md)); only `00/00` written | `02/01` retweet network, passed 2026-12-06 | Stage 03, the community-day corpora `03/01` |
 | WLF | Yes, 2026-12-05 ([wlf/WLF_LEGACY.md](wlf/WLF_LEGACY.md)) | 01 to 08 ([wlf/WLF_PIPELINE.md](wlf/WLF_PIPELINE.md)); only `00/00` written | `00/00` environment check, passed 2026-12-06 | Answer governance questions 6 and 13; nothing to Drive before then |
 
 ## Next steps

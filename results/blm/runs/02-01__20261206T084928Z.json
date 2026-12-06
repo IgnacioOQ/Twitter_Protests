@@ -1,0 +1,49 @@
+{
+ "artifacts": {
+  "read": {
+   "clustering_all": {
+    "rows": 688773
+   },
+   "network_data": {}
+  },
+  "written": {}
+ },
+ "commit": "da2b4f61a2e91ba070bb32273805702a586a08c6",
+ "counts": {
+  "authors": 24479,
+  "clustering_ids_in_giant": 26,
+  "clustering_nodes": 688773,
+  "edge_weight_total": 3656,
+  "edges": 3094,
+  "giant_ids_not_in_clustering": 0,
+  "giant_strong.edge_weight_total": 53,
+  "giant_strong.edges": 46,
+  "giant_strong.nodes": 26,
+  "giant_weak.edge_weight_total": 2608,
+  "giant_weak.edges": 2186,
+  "giant_weak.nodes": 1540,
+  "major_clusters": 1,
+  "major_subclusters": 3,
+  "membership_rows": 26,
+  "node_sets_match": 0,
+  "nodes": 2901,
+  "nodes_in_major_clusters": 26,
+  "nodes_in_major_subclusters": 19
+ },
+ "dirty": false,
+ "ended_utc": "2026-12-06T08:49:28+00:00",
+ "metrics": {},
+ "notebook_id": "02/01",
+ "params": {
+  "CHUNK_ROWS": 5000000,
+  "GIANT": "strong",
+  "SEED": 42,
+  "SMOKE_TEST": true,
+  "SMOKE_TEST_N": 200000
+ },
+ "pipeline": "blm",
+ "schema": 1,
+ "seed": 42,
+ "smoke_test": true,
+ "started_utc": "2026-12-06T08:49:24+00:00"
+}
