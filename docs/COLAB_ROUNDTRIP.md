@@ -1,6 +1,6 @@
 # The Colab round trip
 
-Code is edited here, runs on Google Colab, reads and writes data on Google Drive, and comes back as an **aggregate run report**. Tracked notebooks carry no outputs, so the run report is the evidence for every number in a pipeline document. This document is the procedure both collaborators follow. How a notebook is built is in [NOTEBOOK_SETUP.md](NOTEBOOK_SETUP.md).
+Code is edited here, runs on Google Colab, reads and writes data on Google Drive, and comes back as an **aggregate run report**. Tracked notebooks carry no outputs, so the run report is the evidence for every number in a pipeline document. This document is the procedure both collaborators follow; who does each step is in the README, **Workflow**. How a notebook is built is in [NOTEBOOK_SETUP.md](NOTEBOOK_SETUP.md).
 
 ## First-time setup
 
@@ -18,9 +18,9 @@ Once per person. About ten minutes.
 1. **Edit in the repo**, never in Colab. Create notebooks with `tools/create_notebook.py`; check them with `tools/check_notebooks.py`.
 2. **Commit and push.** Colab clones from GitHub, so it can only run what has been pushed.
 3. **Open the notebook in Colab from GitHub.** It need not be on Drive. Open `https://colab.research.google.com/github/IgnacioOQ/Twitter_Protests/blob/main/<path to the notebook>` in the browser, or in Colab use File → Open notebook → GitHub, enter `IgnacioOQ/Twitter_Protests` and pick the notebook. Do not upload the notebook to Drive to run it: the copy drifts from the repo and Colab stamps it with a Drive file id.
-4. **Run in smoke mode first** (`SMOKE_TEST = True`, the default): Runtime → Run all. Allow the Drive mount when asked. Then set `SMOKE_TEST = False` and run in full. The environment-check notebooks read no data, so one run of them is enough.
+4. **Run in smoke mode first** (`SMOKE_TEST = True`, the default): Runtime → Run all. Allow the Drive mount when asked. Smoke mode reads a slice and writes no data file (a copy notebook only checks its sources). Then set `SMOKE_TEST = False` and run in full. A freshly opened notebook starts at `True` again. Notebooks that read the large inputs need a high-RAM runtime (Runtime → Change runtime type); if the runtime crashes for memory, switch to it and run again. The environment-check notebooks read no data, so one run of them is enough.
 5. **The run report lands on Drive**, in the pipeline's `runs/` folder: `Twitter Protests/BLM/runs/` or `Twitter Protests/WLF/runs/`. Its name is `<NN-NN>__<UTC time>.json`, where `NN-NN` is the notebook id.
-6. **Save the executed notebook on Drive too**, in the same `runs/` folder (File → Download, then upload it there, or File → Save a copy in Drive and move it). It stays on Drive; it never comes into git.
+6. **Optionally, keep the executed notebook on Drive**, in the same `runs/` folder (File → Save a copy in Drive, then move it). It stays on Drive and never comes into git. The run report, not the notebook, is the evidence.
 7. **Download the report** from Drive into `_local/inbox/` in your clone.
 8. **Pull it:** `python tools/pull_runs.py <pipeline>` (the source defaults to `_local/inbox/`). It validates the report, copies it into `results/<pipeline>/runs/`, and prints each count beside the previous run of the same notebook.
 9. **Check it** (next section), then **update the pipeline document**: Status block, Answer sheet (citing the report's filename), Runs owed.

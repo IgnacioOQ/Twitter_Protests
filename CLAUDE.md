@@ -23,6 +23,7 @@ The code for one comparative paper on online protest: Black Lives Matter (BLM) a
 | Question | File |
 |:---|:---|
 | What is the project, and where is everything? | [README.md](README.md) |
+| How do the repo, the machine, Drive and Colab work together, and who does what? | [README.md](README.md), Workflow |
 | What state is a pipeline in, what are its numbers, what is owed? | [blm/BLM_PIPELINE.md](blm/BLM_PIPELINE.md), [wlf/WLF_PIPELINE.md](wlf/WLF_PIPELINE.md) |
 | Which data, under what terms, and what may leave Drive? | [docs/DATA_GOVERNANCE.md](docs/DATA_GOVERNANCE.md) |
 | What is kept out of git, and why? | [PUBLICATION_CHECKLIST.md](PUBLICATION_CHECKLIST.md) |

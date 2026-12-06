@@ -14,8 +14,9 @@ The record of what the BLM pipeline does, what has been run, what the numbers ar
 
 **2026-12-06.** Stage 02 passed (`02/01`, run report `results/blm/runs/02-01__20261206T085943Z.json`, commit da2b4f6, clean, full run). The network rebuilt by the legacy method has a giant strong component of exactly the 688,773 users of the legacy clustering (`node_sets_match` = 1), so the legacy communities belong to this data. Written to Drive: `retweet_network` (13,328,697 edges) and `community_membership` (688,773 users).
 
-**Owed, in order:**
-1. Stage 03, the community-day corpora (`03/01`).
+**2026-12-06.** The processing scaffold for BLM is complete: inputs copied and counted, network rebuilt and matched to the legacy communities. Stages 03 to 05 are defined below but not built; they belong to the analysis.
+
+**Owed:** nothing for the scaffold. When the analysis starts: stage 03, the community-day corpora (`03/01`).
 
 ## Where the pipeline starts
 
@@ -73,6 +74,8 @@ Each stage reads only selected inputs or an earlier stage's outputs. Methods the
 
 ### 03 Corpora
 
+**Defined, not built.** The processing scaffold stops after stage 02 (decision of 2026-12-06). This stage is specified here so the analysis can start from it; its notebook is written when the analysis begins.
+
 - **Purpose.** The text of each community, by day and week, for topic models.
 - **Method.** Original tweets from `content_data` (the file the legacy corpus notebooks read), joined to `community_membership` by author id, grouped by community and day. Retweets are excluded, as in the legacy corpora.
 - **Notebook.** `03_corpora/01_community_corpora.ipynb` (`03/01`).
@@ -81,6 +84,8 @@ Each stage reads only selected inputs or an earlier stage's outputs. Methods the
 
 ### 04 Topics
 
+**Defined, not built.** The processing scaffold stops after stage 02 (decision of 2026-12-06). This stage is specified here so the analysis can start from it; its notebook is written when the analysis begins.
+
 - **Purpose.** What each community talked about, over time.
 - **Method.** NMF on TF-IDF of the community-day corpus, as in the legacy work: `min_df=0.01`, extra stop words for URL fragments, `init="nndsvd"`, `max_iter=500`, fitted for 8, 15 and 21 topics. Which number the paper uses is not recorded in the legacy material.
 - **Notebook.** `04_topics/01_nmf_topics.ipynb` (`04/01`).
@@ -88,6 +93,8 @@ Each stage reads only selected inputs or an earlier stage's outputs. Methods the
 - **Shared.** None yet. The WLF pipeline's legacy topic models are LDA, not NMF; whether both cases should use one method is an open question for the comparison.
 
 ### 05 Time series
+
+**Defined, not built.** The processing scaffold stops after stage 02 (decision of 2026-12-06). This stage is specified here so the analysis can start from it; its notebook is written when the analysis begins.
 
 - **Purpose.** How activity in each cluster moved over the window, and how it relates to street protests.
 - **Method.** Daily counts of tweets and retweets per cluster, from `network_data` and `community_membership`; daily protest events from `usa_protest_events`. A vector autoregression across clusters with statsmodels `VAR` at its default lag order, with protests as an exogenous series in some fits, then impulse responses. Days 134 and 135 of the series are treated as missing, as in the legacy code.
@@ -107,13 +114,14 @@ Inputs no planned stage reads: `content_data_full`, `content_data_full_v2`, `use
 | 2026-12-05 | Stage map: 01 inputs, 02 network, 03 corpora, 04 topics, 05 time series. | Network and time series only | Ignacio |
 | 2026-12-05 | Communities are taken from the legacy clustering tables, not recomputed. | Rerunning Leiden with a fixed seed | Ignacio |
 | 2026-12-05 | No stage for dictionary analysis (LIWC, moral foundations), geolocation, or the emoji and hashtag classifiers. | A stage for each | Ignacio |
+| 2026-12-06 | The processing scaffold stops after stage 02. Stages 03 to 05 stay defined in this document and are built when the analysis starts. | Building all five stages now | Ignacio |
 | 2026-12-06 | The retweet network is written as a Parquet edge list (`retweet_network_edges.parquet`: author, retweeter, weight). | GraphML, several GB of XML at this size | Ignacio |
 
 ## Runs owed
 
 | Run | Notebook | Why |
 |:---|:---|:---|
-| Community-day corpora | `notebooks/03_corpora/01_community_corpora.ipynb` (to be written) | Stage 03; reads `content_data` and `community_membership`. |
+| Community-day corpora | `notebooks/03_corpora/01_community_corpora.ipynb` (not built; analysis) | Stage 03; reads `content_data` and `community_membership`. |
 
 ## Copy list
 

@@ -34,12 +34,14 @@ Twitter_Protests/
 │   └── COLAB_ROUNDTRIP.md     edit here, run on Colab, bring the run report back
 ├── blm/
 │   ├── BLM_PIPELINE.md        status, answer sheet, stages, decisions, runs owed, Drive tree
-│   └── notebooks/             NN_stage/NN_name.ipynb; 00_setup/00_environment_check.ipynb so far
-├── wlf/                       same shape as blm/
+│   └── notebooks/             NN_stage/NN_name.ipynb: 00_setup (environment check, input copy),
+│                              01_inputs (census), 02_network (retweet network)
+├── wlf/                       same shape as blm/; notebooks so far: environment check, input census
 ├── comparative/COMPARATIVE.md reserved for the cross-movement analysis
 ├── src/
-│   ├── common/                env.py (Drive root, commit), artifacts.py (file registry),
-│   │                          run_report.py (aggregate run reports); shared methods as they are ported
+│   ├── common/                env.py (Drive root, commit, legacy folder), artifacts.py (file registry),
+│   │                          run_report.py (aggregate run reports), census.py (input counts),
+│   │                          networks.py (retweet networks)
 │   ├── blm/                   paths.py, the BLM file registry; BLM-specific code
 │   └── wlf/                   paths.py, the WLF file registry; WLF-specific code
 ├── tools/                     notebooks.py (the template), create_notebook.py, check_notebooks.py,
@@ -47,7 +49,8 @@ Twitter_Protests/
 ├── tests/                     unit tests: python -m unittest discover -s tests
 ├── bin/                       housekeeping-checks.sh
 ├── results/<pipeline>/        runs/ (run reports), figures/, exports/, MANIFEST.md
-└── _local/                    gitignored: legacy code mirror, executed notebooks, inbox/
+└── _local/                    gitignored: legacy code mirror and Drive listings, inbox/ for run reports,
+                               governance/ (the private governance document)
 ```
 
 ## Coming back after time away
@@ -56,34 +59,64 @@ Read in this order; about fifteen minutes.
 
 1. This README: the status table and **Next steps** below.
 2. The pipeline document you will work on, [blm/BLM_PIPELINE.md](blm/BLM_PIPELINE.md) or [wlf/WLF_PIPELINE.md](wlf/WLF_PIPELINE.md): its **Status** block, then **Runs owed**.
-3. The latest run reports in `results/<pipeline>/runs/` (newest filename last). None exist yet.
-4. [CLAUDE.md](CLAUDE.md): the rules, and which document answers which question.
+3. The latest run reports in `results/<pipeline>/runs/` (newest filename last).
+4. **Workflow** below, then [CLAUDE.md](CLAUDE.md): the rules, and which document answers which question.
 5. Before running anything on Colab: [docs/COLAB_ROUNDTRIP.md](docs/COLAB_ROUNDTRIP.md). Before handling data: the open questions in [docs/DATA_GOVERNANCE.md](docs/DATA_GOVERNANCE.md).
 
 To check the repo is sound at any point: `bash bin/housekeeping-checks.sh`.
 
 ## Status
 
-As of 2026-12-06.
+As of 2026-12-06. The processing scaffold is the methodology below plus, for each pipeline, the stages that turn the selected data into a verified base for analysis.
 
-| Pipeline | Data selected | Stages defined | Last run | Next step |
-|:---|:---|:---|:---|:---|
-| BLM | Yes, 2026-12-05 ([blm/BLM_LEGACY.md](blm/BLM_LEGACY.md)) | 01 to 05 ([blm/BLM_PIPELINE.md](blm/BLM_PIPELINE.md)); only `00/00` written | `02/01` retweet network, passed 2026-12-06 | Stage 03, the community-day corpora `03/01` |
-| WLF | Yes, 2026-12-05 ([wlf/WLF_LEGACY.md](wlf/WLF_LEGACY.md)) | 01 to 08 ([wlf/WLF_PIPELINE.md](wlf/WLF_PIPELINE.md)); only `00/00` written | `00/00` environment check, passed 2026-12-06 | Answer governance questions 6 and 13; nothing to Drive before then |
+| Pipeline | Data selected | Built and verified | Next step |
+|:---|:---|:---|:---|
+| BLM | Yes, 2026-12-05 ([blm/BLM_LEGACY.md](blm/BLM_LEGACY.md)) | `00/00` environment check, `00/01` input copy (14 files, 32.3 GB), `01/01` input census, `02/01` retweet network matched to the legacy communities. **Scaffold complete.** Stages 03 to 05 are defined, not built ([blm/BLM_PIPELINE.md](blm/BLM_PIPELINE.md)). | Analysis, starting with stage 03 when needed |
+| WLF | Yes, 2026-12-05 ([wlf/WLF_LEGACY.md](wlf/WLF_LEGACY.md)) | `00/00` environment check. `01/01` input census written, not run. | Answer governance questions 6 and 13; then copy the inputs and run the census ([wlf/WLF_PIPELINE.md](wlf/WLF_PIPELINE.md)) |
 
 ## Next steps
 
-1. **Colab smoke test:** done 2026-12-06; both environment checks passed. A new collaborator runs the same two notebooks first ([docs/COLAB_ROUNDTRIP.md](docs/COLAB_ROUNDTRIP.md)).
-2. **For each pipeline**, in order:
-   1. Choose which already-processed files the project uses (only those; no raw or full data).
-   2. Write the legacy inventory, `<pipeline>/<PIPELINE>_LEGACY.md`, from the local legacy mirror in `_local/legacy/` (gitignored; how to get it is in [docs/DATA_GOVERNANCE.md](docs/DATA_GOVERNANCE.md)). Choosing the files in step 1 is its first step.
-   3. Fill the pipeline document: where it starts, stages, the registry inputs in `src/<pipeline>/paths.py`, and the rows of the dataset table in [docs/DATA_GOVERNANCE.md](docs/DATA_GOVERNANCE.md).
-   4. Copy the selected files into the new Drive folder, then create and run the **input census**: notebook `01/01` of the pipeline (`01_inputs/01_input_census.ipynb`), which loads each selected input from the registry and records its row and column counts in a run report. It is the pipeline's first real stage.
-3. **For WLF, before any file is copied to Drive:** answer the open questions in [docs/DATA_GOVERNANCE.md](docs/DATA_GOVERNANCE.md), in particular which forms of the MAC data may be stored on Drive.
+1. **WLF data questions.** Answer governance questions 6 and 13 in the private governance document (see [docs/DATA_GOVERNANCE.md](docs/DATA_GOVERNANCE.md)). No WLF file goes to Drive before then.
+2. **WLF inputs.** Then copy the 55 selected files into `Twitter Protests/WLF/inputs/` (its copy notebook is written only after step 1), and run the WLF census `01/01`.
+3. **Analysis.** Build the remaining stages of each pipeline as the analysis needs them, from their specifications in the pipeline documents.
 
-## How code, Drive and Colab fit together
+## Workflow
 
-Code lives here, in git. Data lives on Google Drive, in `My Drive/Colab Projects/Twitter Protests/` with one folder per movement (`BLM/`, `WLF/`). Computation runs on Google Colab: a notebook opened from GitHub clones this repo at a given commit, mounts Drive, takes every file path from its pipeline's registry, and ends by writing an aggregate run report to the pipeline's `runs/` folder on Drive. That report, not the executed notebook, comes back into `results/<pipeline>/runs/` and is the evidence for every number in the pipeline documents. Tracked notebooks carry no outputs. The full loop is in [docs/COLAB_ROUNDTRIP.md](docs/COLAB_ROUNDTRIP.md).
+### Four places, one job each
+
+| Place | Holds | Who works there |
+|:---|:---|:---|
+| **This repo** (GitHub, public) | Code, notebooks without outputs, the pipeline documents, the file registries, run reports | The agent writes; the owner approves every push |
+| **Your machine** | The clone, and `_local/` (gitignored): the legacy code mirror, the report inbox, the private governance document | The agent and the owner |
+| **Google Drive**, `My Drive/Colab Projects/Twitter Protests/` | All data: `BLM/` and `WLF/` with `inputs/`, `data/`, `runs/`; `governance/` | Notebooks write it; people only add inputs and the governance document |
+| **Google Colab** | Computation; keeps nothing | The owner clicks Run all; the notebook does the rest |
+
+Data never enters git, and code never lives only on Drive. They meet only on Colab, at a known commit.
+
+### The loop
+
+1. **Write** (agent). A notebook from the template (`tools/create_notebook.py`), shared code in `src/common/` with unit tests, a dry run of the notebook locally on synthetic files. `bash bin/housekeeping-checks.sh` must pass. Commit.
+2. **Push** (owner approves). Colab can only run what is on GitHub.
+3. **Run** (owner, on Colab). Open the notebook from GitHub (`https://colab.research.google.com/github/IgnacioOQ/Twitter_Protests/blob/main/<path>`), Run all with `SMOKE_TEST = True` (a quick trial on a slice, which writes no data), then with `SMOKE_TEST = False`. Large inputs need a high-RAM runtime.
+4. **Return** (owner). Download the run reports from `<pipeline>/runs/` on Drive into `_local/inbox/`.
+5. **Check** (agent). `python tools/pull_runs.py <pipeline>` validates them; then the commit is the pushed one, the run clean, smoke off, and the counts agree with each other and with the legacy figures.
+6. **Record** (agent). Status, Answer sheet (every number cites its report), Decisions and Runs owed in the pipeline document; this table. Commit; the owner approves the push.
+
+The full procedure, and what to do when a run fails, is in [docs/COLAB_ROUNDTRIP.md](docs/COLAB_ROUNDTRIP.md).
+
+### What holds it together
+
+- **The registry** (`src/<pipeline>/paths.py`) lists every Drive file and the notebook that writes it. Notebooks take every path from it; the Drive tree in each pipeline document is generated from it.
+- **Run reports** are the only thing that comes back from Drive: counts, parameters and the commit, never text, ids or handles (checked when written and when pulled).
+- **The pipeline documents** are each pipeline's state: status, answer sheet, stages, decisions, runs owed, copy list.
+- **Housekeeping** checks the rules mechanically before every commit: nothing sensitive or Drive-linked in git, notebooks clean and from the template, the two pipelines independent, documents matching the registries.
+- **Shared code** in `src/common/` computes both cases the same way.
+
+### Who decides
+
+- **The owner:** which data, the governance answers, every push, every Colab run, moving reports.
+- **The agent:** code, tests, checking reports, keeping the documents current; tasks and session history in the planner, when one is used.
+- **A collaborator** with write access follows the same loop and pushes under their own judgment ([CLAUDE.md](CLAUDE.md), rule 7).
 
 ## The manuscript
 
