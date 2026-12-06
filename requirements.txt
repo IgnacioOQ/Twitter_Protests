@@ -1,0 +1,9 @@
+# Core dependencies: tabular work, networks, plotting, notebook tooling.
+numpy
+pandas
+scipy
+scikit-learn
+networkx
+matplotlib
+nbformat
+nbstripout

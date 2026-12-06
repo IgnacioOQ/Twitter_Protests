@@ -1,0 +1,63 @@
+# ---------------------------------------------------------------------------
+# Publication boundary: local-only, never tracked.
+# Decided at repo creation (2026-12-05). Reversing it later needs a history
+# rewrite. Every comment sits on its own line: .gitignore has no trailing
+# comments. Verify with `git check-ignore -v <path>`, never by eye.
+# See PUBLICATION_CHECKLIST.md.
+# ---------------------------------------------------------------------------
+
+# Manuscript sources and compiled PDFs: the publisher owns them.
+manuscript/
+*.pdf
+
+# Talk decks built on the paper.
+slides/
+
+# Local-only material: legacy mirror, Drive listings, run-report inbox.
+_local/
+
+# Data by extension: pickles and arrays.
+*.pkl
+*.pickle
+*.joblib
+*.npy
+*.npz
+*.parquet
+
+# Data by extension: graphs.
+*.gml
+*.graphml
+*.gexf
+
+# Data by extension: tweet dumps and compressed archives.
+*.jsonl
+*.ndjson
+*.zst
+*.gz
+*.xz
+
+# Data by extension: spreadsheets and model weights.
+*.xlsx
+*.bin
+*.model
+
+# Agent and editor config: local absolute paths, personal workflow record.
+.claude/
+.vscode/
+
+# Secrets.
+.env
+
+# Python.
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+
+# Jupyter.
+.ipynb_checkpoints/
+
+# OS.
+.DS_Store
+Thumbs.db

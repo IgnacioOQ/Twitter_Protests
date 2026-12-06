@@ -1,0 +1,5 @@
+# Core plus the heavy dependencies for transformer models.
+# Colab already provides these; install locally only if you need them.
+-r requirements.txt
+torch
+transformers

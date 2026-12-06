@@ -1,0 +1,4 @@
+# Strip notebook outputs on commit. The filter is per-clone and opt-in:
+# setup.sh runs `nbstripout --install`, and the housekeeping checks are the
+# backstop for a clone that has not installed it.
+*.ipynb filter=nbstripout
