@@ -58,6 +58,45 @@ class ResolveRootTest(unittest.TestCase):
             self.assertTrue(str(candidate).startswith("/content/drive/"))
 
 
+class LegacyFolderTest(unittest.TestCase):
+    NAME = "Legacy Project"
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.base = Path(self.tmp.name) / "My Drive"
+        self.base.mkdir()
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def test_found_at_depth(self):
+        target = self.base / "Uni" / "Repositories" / self.NAME
+        target.mkdir(parents=True)
+        self.assertEqual(env.find_legacy_folder(self.NAME, [self.base]), target)
+
+    def test_not_found_below_max_depth(self):
+        (self.base / "a" / "b" / "c" / "d" / self.NAME).mkdir(parents=True)
+        with self.assertRaises(env.LegacyFolderNotFound) as ctx:
+            env.find_legacy_folder(self.NAME, [self.base])
+        self.assertIn("shortcut", str(ctx.exception))
+
+    def test_ambiguous_is_refused(self):
+        (self.base / self.NAME).mkdir()
+        (self.base / "old" / self.NAME).mkdir(parents=True)
+        with self.assertRaises(env.LegacyFolderNotFound) as ctx:
+            env.find_legacy_folder(self.NAME, [self.base])
+        self.assertIn("more than once", str(ctx.exception))
+
+    def test_a_file_of_that_name_is_not_a_folder(self):
+        (self.base / self.NAME).write_text("")
+        with self.assertRaises(env.LegacyFolderNotFound):
+            env.find_legacy_folder(self.NAME, [self.base])
+
+    def test_drive_bases_are_the_parents_of_the_project_candidates(self):
+        for base, candidate in zip(env.drive_bases(False), env.candidate_roots(False)):
+            self.assertEqual(base / PROJECT_FOLDER, candidate)
+
+
 class OverrideTest(unittest.TestCase):
     def test_environment_variable(self):
         self.assertEqual(env.read_override(True, environ={OVERRIDE_VAR: "/x"}), "/x")

@@ -112,6 +112,38 @@ def resolve_project_root(candidates: list[Path], override: str | None = None) ->
     )
 
 
+class LegacyFolderNotFound(FileNotFoundError):
+    """A legacy folder was not found, or was found more than once, under My Drive."""
+
+
+def drive_bases(running_locally: bool) -> list[Path]:
+    """The "My Drive" folders the project folder is looked for in, in the same order."""
+    return [candidate.parents[len(PROJECT_FOLDER.parts) - 1] for candidate in candidate_roots(running_locally)]
+
+
+def find_legacy_folder(name: str, bases: list[Path], max_depth: int = 4) -> Path:
+    """The one folder called *name* within *max_depth* levels of the first base that exists.
+
+    Legacy folders sit wherever their owner keeps them, so their location is
+    searched for by name rather than written into tracked files. Read them only:
+    nothing in this project writes to a legacy folder.
+    """
+    base = next((b for b in bases if b.is_dir()), None)
+    if base is None:
+        tried = "\n".join(f"  - {b}" for b in bases) or "  (none)"
+        raise LegacyFolderNotFound(f"No My Drive folder found. Tried:\n{tried}")
+    found = [p for depth in range(max_depth) for p in base.glob("*/" * depth + name) if p.is_dir()]
+    if len(found) == 1:
+        return found[0]
+    if not found:
+        raise LegacyFolderNotFound(
+            f"Legacy folder {name!r} not found within {max_depth} levels of {base}. If it is only "
+            f"under 'Shared with me', add a shortcut to it in My Drive and run again."
+        )
+    listing = "\n".join(f"  - {p}" for p in found)
+    raise LegacyFolderNotFound(f"Legacy folder {name!r} found more than once:\n{listing}\nKeep one, or rename the others.")
+
+
 def git_state(repo_root: Path = REPO_ROOT) -> tuple[str, bool]:
     """The commit checked out and whether tracked files differ from it."""
     try:
