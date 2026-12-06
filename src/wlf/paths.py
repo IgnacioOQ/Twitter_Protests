@@ -416,14 +416,6 @@ ARTIFACTS = (
         description="Legacy Predictions: sorted_twit_list.pkl.",
     ),
     Artifact(
-        key="annotated_aggregated_annotations_noext",
-        path="inputs/annotated/aggregated_annotations",
-        kind="input",
-        written_by=LEGACY_COPY,
-        source="Iran Twitter/Data Sets/Annotated Data/aggregated_annotations",
-        description="Legacy Annotated Data: aggregated_annotations.",
-    ),
-    Artifact(
         key="annotated_aggregated_annotations_csv",
         path="inputs/annotated/aggregated_annotations.csv",
         kind="input",

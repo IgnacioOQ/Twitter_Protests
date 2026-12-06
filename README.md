@@ -76,7 +76,7 @@ As of 2026-12-06. The processing scaffold is the methodology below plus, for eac
 
 ## Next steps
 
-1. **WLF inputs.** Governance question 6 was answered on 2026-12-06. Run the WLF copy `00/01` (55 files into `Twitter Protests/WLF/inputs/`), then the WLF census `01/01`.
+1. **WLF inputs.** Governance question 6 was answered on 2026-12-06. Run the WLF copy `00/01` (54 files into `Twitter Protests/WLF/inputs/`), then the WLF census `01/01`.
 2. **WLF question 13** (whether the legacy encryption keys should be treated as exposed) is still open, in the private governance document ([docs/DATA_GOVERNANCE.md](docs/DATA_GOVERNANCE.md)).
 3. **Analysis.** Build the remaining stages of each pipeline as the analysis needs them, from their specifications in the pipeline documents.
 

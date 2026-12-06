@@ -54,7 +54,7 @@ Each stage reads only selected inputs or an earlier stage's outputs. Methods the
 - **Purpose.** Prove the copied files are there and readable, and record what they hold before anything uses them.
 - **Method.** For each input key: `require()` it, count records, distinct authors and distinct tweets, and the earliest and latest date. Counts only.
 - **Notebook.** `01_inputs/01_input_census.ipynb` (`01/01`).
-- **Reads.** All 55 input keys. **Writes.** The run report only.
+- **Reads.** All 54 input keys. **Writes.** The run report only.
 - **Shared.** `src.common.census.count_records` (**shared**).
 
 ### 02 Descriptives
@@ -135,6 +135,7 @@ Recorded from the legacy material; the models themselves are not selected and ar
 | 2026-12-05 | Selected processed files: `Pre Data Sets/`, `Post Data Sets/` (without the anonymization dictionary), `Predictions/` and `Annotated Data/` in `Data Sets/` of the legacy folder "Iran Twitter". | Narrowing to the aggregate dictionaries | Ignacio |
 | 2026-12-05 | **Approved in writing:** keep the selection although none of its files can be treated as anonymized. This covers the inventory, the registry and the copy list; copying still waits for open questions 6 and 13. | Pausing WLF until the data questions are answered | Ignacio |
 | 2026-12-06 | Governance question 6 answered: the selected files may be stored in the project folder and processed on Colab, so the copy goes ahead; question 13 stays open and does not block it. The full answer is in the private governance document. | Waiting for both questions | Ignacio |
+| 2026-12-06 | `Annotated Data/aggregated_annotations`, a native Google Sheet, leaves the selection (55 to 54 inputs). Colab cannot copy a Sheet as a file, and the legacy code reads only its sibling `aggregated_annotations.csv`, which stays. | Exporting the Sheet by hand | Ignacio |
 | 2026-12-05 | Stage map: 01 inputs, 02 descriptives, 03 attitude, 04 authors, 05 topics, 06 hidden Markov model, 07 political emotions, 08 Persian embeddings. | Descriptives and attitude only | Ignacio |
 | 2026-12-05 | Use the legacy predictions as they are; no classifier is retrained. | A stage retraining attitude and genericity on the annotations | Ignacio |
 
@@ -142,7 +143,7 @@ Recorded from the legacy material; the models themselves are not selected and ar
 
 | Run | Notebook | Why |
 |:---|:---|:---|
-| Copy the inputs | `notebooks/00_setup/01_copy_inputs.ipynb` | Copies the 55 selected files from the legacy folder into `inputs/`. Dry run first, then `SMOKE_TEST = False`. |
+| Copy the inputs | `notebooks/00_setup/01_copy_inputs.ipynb` | Copies the 54 selected files from the legacy folder into `inputs/`. Dry run first, then `SMOKE_TEST = False`. |
 | Input census | `notebooks/01_inputs/01_input_census.ipynb` | First stage, after the copy. Smoke run, then the full run on a high-RAM runtime. |
 
 ## Copy list
@@ -201,7 +202,6 @@ Copied from the legacy folder into `My Drive/Colab Projects/Twitter Protests/WLF
 | `predictions_pre_genericity_predicted_twits_dict` | `Data Sets/Predictions/pre_genericity_predicted_twits_dict.json` | `inputs/predictions/pre_genericity_predicted_twits_dict.json` |
 | `predictions_sentences_corpus` | `Data Sets/Predictions/sentences_corpus.pkl` | `inputs/predictions/sentences_corpus.pkl` |
 | `predictions_sorted_twit_list` | `Data Sets/Predictions/sorted_twit_list.pkl` | `inputs/predictions/sorted_twit_list.pkl` |
-| `annotated_aggregated_annotations_noext` | `Data Sets/Annotated Data/aggregated_annotations` | `inputs/annotated/aggregated_annotations` |
 | `annotated_aggregated_annotations_csv` | `Data Sets/Annotated Data/aggregated_annotations.csv` | `inputs/annotated/aggregated_annotations.csv` |
 | `annotated_hashtag_examples_labeled` | `Data Sets/Annotated Data/hashtag_examples_labeled.xlsx` | `inputs/annotated/hashtag_examples_labeled.xlsx` |
 | `annotated_political_attitude_labeled` | `Data Sets/Annotated Data/Political_Attitude_Labeled.xlsx` | `inputs/annotated/Political_Attitude_Labeled.xlsx` |
@@ -274,7 +274,6 @@ WLF/
 │   │   ├── sentences_corpus.pkl                         [legacy copy]
 │   │   └── sorted_twit_list.pkl                         [legacy copy]
 │   └── annotated/
-│       ├── aggregated_annotations                       [legacy copy]
 │       ├── aggregated_annotations.csv                   [legacy copy]
 │       ├── hashtag_examples_labeled.xlsx                [legacy copy]
 │       ├── Political_Attitude_Labeled.xlsx              [legacy copy]
@@ -308,7 +307,7 @@ The legacy inventory is [WLF_LEGACY.md](WLF_LEGACY.md); the legacy code is mirro
 
 | Legacy notebook or file | New notebook or registry key | Note |
 |:---|:---|:---|
-| `Data Sets/Pre Data Sets/*`, `Post Data Sets/*`, `Predictions/*`, `Annotated Data/*` | the 55 input keys | copied, not reproduced |
+| `Data Sets/Pre Data Sets/*`, `Post Data Sets/*`, `Predictions/*`, `Annotated Data/*` | the 54 input keys | copied, not reproduced |
 | `Code/Latest Code Backup/A. Networks`, `Code/Re Backup Code/3. Post Descriptive Statistics` | `02/01`, `02/02` | |
 | `Code/A. Classification Plotting and Some Stats` | `03/01` | the presented results |
 | `Code/A. Author Post-Classification Profiling` | `04/01` | |
