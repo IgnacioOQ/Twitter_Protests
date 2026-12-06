@@ -56,6 +56,7 @@ if RUNNING_LOCALLY:
     _repo = next(p for p in (Path.cwd(), *Path.cwd().parents) if (p / "src" / "common").is_dir())
 else:
     _repo = Path("/content/Twitter_Protests")
+    os.chdir("/content")  # a second Run all starts inside the clone it is about to delete
     if _repo.exists():
         shutil.rmtree(_repo)
     _clone = subprocess.run(
