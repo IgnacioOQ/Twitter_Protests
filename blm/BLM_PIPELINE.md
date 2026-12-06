@@ -10,8 +10,10 @@ The record of what the BLM pipeline does, what has been run, what the numbers ar
 
 **2026-12-06.** The 14 selected files were copied into `BLM/inputs/` on Drive by notebook `00/01` (run report `results/blm/runs/00-01__20261206T072241Z.json`, commit e96d140, clean): 14 of 14 present, 32.3 GB. Whether they may be stored there remains open question 11 in [docs/DATA_GOVERNANCE.md](../docs/DATA_GOVERNANCE.md).
 
+**2026-12-06.** Input census passed (`01/01`, run report `results/blm/runs/01-01__20261206T083232Z.json`, commit e8d5422, clean, full run, 14 of 14 inputs read). The counts match the legacy sanity check and agree across files: 4,595,197 original tweets in every file that holds them, 94,490,419 retweets in both `network_data` and the retweet pickles, 2,024,853 original-tweet authors. Two findings in the Answer sheet: the retweets run to 2020-07-22, and the clustering covers 688,773 of the network's 14,564,206 users.
+
 **Owed, in order:**
-1. The input census, `01/01`.
+1. Stage 02, the retweet network, `02_network/01_retweet_network.ipynb` (`02/01`).
 
 ## Where the pipeline starts
 
@@ -32,12 +34,17 @@ Every number names the run report it came from. Until a new run exists, the lega
 
 | Stage | Quantity | Value | Run report | Notebook | Commit |
 |:---|:---|:---|:---|:---|:---|
-| 01 inputs | tweets, retweets, users | not recorded in the legacy material | | | |
-| 02 network | major clusters | 4 (legacy, not re-verified; the draft's R code plots communities 0 to 3) | | | |
-| 02 network | nodes, edges, subclusters | not recorded in the legacy material | | | |
+| 01 inputs | original tweets | 4,595,197 (= the legacy sanity check) | `01-01__20261206T083232Z.json` | `01/01` | e8d5422 |
+| 01 inputs | retweets (rows of `network_data`) | 94,490,419 | `01-01__20261206T083232Z.json` | `01/01` | e8d5422 |
+| 01 inputs | distinct users (retweeters and authors) / original-tweet authors | 14,564,206 / 2,024,853 (the latter = the legacy sanity check) | `01-01__20261206T083232Z.json` | `01/01` | e8d5422 |
+| 01 inputs | dates: original tweets / retweets | 2020-01-13 to 2020-07-18 / 2020-01-18 to 2020-07-22 | `01-01__20261206T083232Z.json` | `01/01` | e8d5422 |
+| 01 inputs | geolocated retweets / their users | 156,217 / 88,542 | `01-01__20261206T083232Z.json` | `01/01` | e8d5422 |
+| 02 network | major clusters | 4 (distinct `cluster` values in `clustering_valid_clusters`; legacy tables, not recomputed) | `01-01__20261206T083232Z.json` | `01/01` | e8d5422 |
+| 02 network | nodes in the legacy clustering / in major clusters / in major subclusters | 688,773 / 570,116 / 172,033. The network has 14,564,206 users; the filter that reduced it to 688,773 nodes is not in the selected data and is not yet explained. | `01-01__20261206T083232Z.json` | `01/01` | e8d5422 |
+| 02 network | edges, subclusters | not yet counted (stage 02) | | | |
 | 03 corpora | community-day documents | not recorded in the legacy material | | | |
 | 04 topics | numbers of topics fitted | 8, 15, 21 (legacy parameters, not results) | | | |
-| 05 time series | days in the series | 187 (legacy array length; the window above is 182 days) | | | |
+| 05 time series | days in the series | 187: the retweet dates run 2020-01-18 to 2020-07-22, 187 days, which matches the legacy array length (the window stated above ends 2020-07-18) | `01-01__20261206T083232Z.json` | `01/01` | e8d5422 |
 
 ## Stages
 
@@ -100,7 +107,7 @@ Inputs no planned stage reads: `content_data_full`, `content_data_full_v2`, `use
 
 | Run | Notebook | Why |
 |:---|:---|:---|
-| Input census | `notebooks/01_inputs/01_input_census.ipynb` | First stage. Smoke run (first 1,000 records, pickles skipped), then the full run. |
+| Retweet network | `notebooks/02_network/01_retweet_network.ipynb` (to be written) | Stage 02; reads the census-checked inputs. |
 
 ## Copy list
 

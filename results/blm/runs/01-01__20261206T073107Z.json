@@ -1,0 +1,129 @@
+{
+ "artifacts": {
+  "read": {
+   "author_stats_dict": {
+    "bytes": 1029264722
+   },
+   "clustering_all": {
+    "bytes": 39842692,
+    "rows": 1000
+   },
+   "clustering_valid_clusters": {
+    "bytes": 33006443,
+    "rows": 1000
+   },
+   "clustering_valid_subclusters": {
+    "bytes": 9812765,
+    "rows": 1000
+   },
+   "content_data": {
+    "bytes": 1806057532,
+    "rows": 1000
+   },
+   "content_data_full": {
+    "bytes": 3507485545,
+    "rows": 1000
+   },
+   "content_data_full_v2": {
+    "bytes": 3507485545,
+    "rows": 1000
+   },
+   "network_data": {
+    "bytes": 12177687093,
+    "rows": 1000
+   },
+   "rt_geolocation_data": {
+    "bytes": 28440611,
+    "rows": 1000
+   },
+   "tweet_data_points": {
+    "bytes": 4747610131
+   },
+   "tweet_retweet": {
+    "bytes": 1637604383
+   },
+   "tweet_retweet_v2": {
+    "bytes": 3051107951
+   },
+   "usa_protest_events": {
+    "bytes": 13411901,
+    "rows": 1000
+   },
+   "users_data": {
+    "bytes": 707257304,
+    "rows": 1000
+   }
+  },
+  "written": {}
+ },
+ "commit": "e8d542269bd95a75413ef04b7857d9ba320f5ff3",
+ "counts": {
+  "clustering_all.columns": 7,
+  "clustering_all.distinct_clusters": 17,
+  "clustering_all.distinct_nodes": 1000,
+  "clustering_all.distinct_subclusters": 24,
+  "clustering_all.records": 1000,
+  "clustering_valid_clusters.columns": 7,
+  "clustering_valid_clusters.distinct_clusters": 4,
+  "clustering_valid_clusters.distinct_nodes": 1000,
+  "clustering_valid_clusters.distinct_subclusters": 25,
+  "clustering_valid_clusters.records": 1000,
+  "clustering_valid_subclusters.columns": 7,
+  "clustering_valid_subclusters.distinct_clusters": 4,
+  "clustering_valid_subclusters.distinct_nodes": 1000,
+  "clustering_valid_subclusters.distinct_subclusters": 4,
+  "clustering_valid_subclusters.records": 1000,
+  "content_data.distinct_authors": 861,
+  "content_data.distinct_tweets": 1000,
+  "content_data.first_date": 20200118,
+  "content_data.last_date": 20200717,
+  "content_data.records": 1000,
+  "content_data.undated": 0,
+  "content_data_full.distinct_authors": 861,
+  "content_data_full.distinct_tweets": 1000,
+  "content_data_full.first_date": 20200118,
+  "content_data_full.last_date": 20200717,
+  "content_data_full.records": 1000,
+  "content_data_full.undated": 0,
+  "content_data_full_v2.distinct_authors": 861,
+  "content_data_full_v2.distinct_tweets": 1000,
+  "content_data_full_v2.first_date": 20200118,
+  "content_data_full_v2.last_date": 20200717,
+  "content_data_full_v2.records": 1000,
+  "content_data_full_v2.undated": 0,
+  "inputs_counted": 10,
+  "inputs_skipped": 4,
+  "network_data.columns": 8,
+  "network_data.distinct_original_tweets": 484,
+  "network_data.distinct_users": 1273,
+  "network_data.first_date": 20200722,
+  "network_data.last_date": 20200722,
+  "network_data.records": 1000,
+  "network_data.undated": 0,
+  "rt_geolocation_data.distinct_retweets": 1000,
+  "rt_geolocation_data.distinct_users": 810,
+  "rt_geolocation_data.first_date": 20200122,
+  "rt_geolocation_data.last_date": 20200717,
+  "rt_geolocation_data.records": 1000,
+  "rt_geolocation_data.undated": 0,
+  "usa_protest_events.columns": 29,
+  "usa_protest_events.records": 1000,
+  "users_data.distinct_users": 1000,
+  "users_data.records": 1000
+ },
+ "dirty": false,
+ "ended_utc": "2026-12-06T07:31:07+00:00",
+ "metrics": {},
+ "notebook_id": "01/01",
+ "params": {
+  "SEED": 42,
+  "SKIP_KEYS": [],
+  "SMOKE_TEST": true,
+  "SMOKE_TEST_N": 1000
+ },
+ "pipeline": "blm",
+ "schema": 1,
+ "seed": 42,
+ "smoke_test": true,
+ "started_utc": "2026-12-06T07:31:01+00:00"
+}
